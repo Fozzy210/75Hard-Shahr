@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Glute Program">
+<meta name="theme-color" content="#0a0a0a">
+<title>Glute Hypertrophy — 5-Day Split</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#0a0a0a;--bg2:#141414;--bg3:#1e1e1e;--bg4:#282828;
+  --accent:#e8ff47;--accent2:#b8cc30;--text:#f0f0f0;--text2:#999;--text3:#555;
+  --red:#ff4444;--green:#44ff88;--border:#2a2a2a;
+  --font-display:'Barlow Condensed',sans-serif;--font-body:'Barlow',sans-serif;
+  --safe-top:env(safe-area-inset-top,0px);--safe-bot:env(safe-area-inset-bottom,0px);
+}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--font-body);overflow:hidden}
+#app{height:100%;display:flex;flex-direction:column;max-width:430px;margin:0 auto;position:relative}
+
+/* ── NAV ── */
+#nav{display:flex;background:var(--bg2);border-top:1px solid var(--border);padding:8px 0 calc(8px + var(--safe-bot));flex-shrink:0;order:2}
+.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;color:var(--text3);font-family:var(--font-body);font-size:9px;font-weight:500;letter-spacing:.3px;text-transform:uppercase;cursor:pointer;padding:6px 2px;transition:color .15s}
+.nav-btn.active{color:var(--accent)}
+.nav-btn svg{width:20px;height:20px;stroke-width:1.8}
+
+/* ── SCREENS ── */
+#screens{flex:1;overflow:hidden;order:1;position:relative}
+.screen{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:none;padding-bottom:20px}
+.screen.active{display:block}
+
+/* ── HEADER ── */
+.page-header{padding:calc(var(--safe-top) + 20px) 20px 16px;background:var(--bg)}
+.page-header h1{font-family:var(--font-display);font-size:32px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--accent);line-height:1}
+.page-header p{font-size:13px;color:var(--text2);margin-top:4px}
+
+/* ── DAY CARDS ── */
+.day-list{padding:0 16px;display:flex;flex-direction:column;gap:10px}
+.day-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:16px 18px;cursor:pointer;transition:border-color .15s,transform .1s;display:flex;align-items:center;gap:14px;-webkit-user-select:none}
+.day-card:active{transform:scale(0.98)}
+.day-card.done{border-color:rgba(68,255,136,.25)}
+.day-card .day-num{font-family:var(--font-display);font-size:40px;font-weight:800;color:var(--text3);min-width:44px;line-height:1}
+.day-card.done .day-num{color:var(--green)}
+.day-card .day-info{flex:1;min-width:0}
+.day-card .day-title{font-family:var(--font-display);font-size:20px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.day-card .day-sub{font-size:12px;color:var(--text2);margin-top:2px}
+.day-card .day-arrow{color:var(--text3);flex-shrink:0}
+.day-card.done .day-arrow{color:var(--green)}
+.week-label{font-family:var(--font-display);font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--text3);padding:16px 20px 6px}
+
+/* ── WORKOUT SCREEN ── */
+#workout-screen{background:var(--bg)}
+.workout-header{padding:calc(var(--safe-top) + 16px) 20px 12px;background:var(--bg);position:sticky;top:0;z-index:10;border-bottom:1px solid var(--border)}
+.workout-back{display:flex;align-items:center;gap:6px;background:none;border:none;color:var(--text2);font-family:var(--font-body);font-size:14px;cursor:pointer;padding:0 0 10px;letter-spacing:.3px}
+.workout-back svg{width:18px;height:18px}
+.workout-title{font-family:var(--font-display);font-size:28px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--accent);line-height:1}
+.workout-sub{font-size:12px;color:var(--text2);margin-top:3px}
+.workout-week{display:flex;align-items:center;gap:8px;margin-top:10px}
+.week-badge{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:4px 10px;font-size:12px;color:var(--text2)}
+.week-badge span{color:var(--accent);font-weight:600}
+.prog-bar-wrap{flex:1;height:4px;background:var(--bg3);border-radius:2px;overflow:hidden}
+.prog-bar{height:100%;background:var(--accent);border-radius:2px;transition:width .4s}
+
+/* ── EXERCISE CARDS ── */
+.ex-list{padding:12px 16px;display:flex;flex-direction:column;gap:10px}
+.ex-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:border-color .2s}
+.ex-card.complete{border-color:rgba(68,255,136,.3)}
+.ex-header{padding:14px 16px 10px;display:flex;align-items:flex-start;gap:10px;cursor:pointer;-webkit-user-select:none}
+.ex-check{width:24px;height:24px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;transition:background .2s,border-color .2s}
+.ex-card.complete .ex-check{background:var(--green);border-color:var(--green)}
+.ex-name{font-family:var(--font-display);font-size:19px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;line-height:1.1;flex:1}
+.ex-meta{font-size:11px;color:var(--text2);margin-top:3px;font-weight:500}
+.ex-body{padding:0 16px 14px;border-top:1px solid var(--border)}
+.sets-grid{display:grid;grid-template-columns:auto 1fr 1fr;gap:0;margin-top:10px}
+.sets-grid .gh{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--text3);padding:0 0 6px;text-align:center}
+.sets-grid .gh:first-child{text-align:left}
+.set-row{display:contents}
+.set-num{font-family:var(--font-display);font-size:16px;font-weight:600;color:var(--text3);padding:7px 0;display:flex;align-items:center}
+.set-cell{display:flex;align-items:center;justify-content:center;padding:4px 6px}
+.set-input{background:var(--bg3);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:var(--font-body);font-size:16px;font-weight:500;text-align:center;width:100%;padding:8px 4px;-webkit-appearance:none;outline:none;transition:border-color .15s}
+.set-input:focus{border-color:var(--accent)}
+.set-input.done-set{border-color:rgba(68,255,136,.4);background:rgba(68,255,136,.05)}
+.set-done-btn{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--border);background:none;color:var(--text3);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;-webkit-user-select:none}
+.set-done-btn.done{background:var(--green);border-color:var(--green);color:#000}
+.set-done-btn svg{width:14px;height:14px;stroke-width:2.5}
+.wt-label{font-size:10px;color:var(--text3);text-align:center;margin-top:6px;letter-spacing:.3px}
+.complete-btn{width:100%;margin-top:14px;padding:13px;background:var(--accent);color:#000;border:none;border-radius:10px;font-family:var(--font-display);font-size:18px;font-weight:800;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:opacity .15s}
+.complete-btn:active{opacity:.85}
+.complete-btn.undo{background:var(--bg3);color:var(--text2);border:1px solid var(--border)}
+
+/* ── PROGRESS SCREEN ── */
+.prog-section{padding:0 16px;margin-bottom:20px}
+.section-title{font-family:var(--font-display);font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:10px;padding-top:4px}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+.stat-val{font-family:var(--font-display);font-size:30px;font-weight:800;color:var(--accent);line-height:1}
+.stat-label{font-size:11px;color:var(--text2);margin-top:3px;letter-spacing:.3px}
+.progress-ring-wrap{display:flex;flex-direction:column;align-items:center;padding:20px 0 10px}
+.pr-table{background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.pr-row{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;border-bottom:1px solid var(--border)}
+.pr-row:last-child{border-bottom:none}
+.pr-name{font-size:14px;font-weight:500;color:var(--text)}
+.pr-val{font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--accent)}
+.pr-unit{font-size:11px;color:var(--text3);margin-left:3px}
+
+/* ── TIMER ── */
+.rest-timer{display:none;position:fixed;bottom:calc(64px + var(--safe-bot));left:50%;transform:translateX(-50%);background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:10px 20px;display:none;align-items:center;gap:12px;z-index:100;min-width:200px;box-shadow:0 8px 32px rgba(0,0,0,.6)}
+.timer-label{font-size:11px;color:var(--text3);letter-spacing:1px;text-transform:uppercase}
+.timer-val{font-family:var(--font-display);font-size:28px;font-weight:800;color:var(--accent);line-height:1}
+.timer-stop{background:none;border:1px solid var(--border);border-radius:8px;color:var(--text2);padding:4px 10px;font-size:12px;cursor:pointer}
+.rest-timer.show{display:flex}
+
+/* ── TOAST ── */
+.toast{position:fixed;top:calc(var(--safe-top) + 16px);left:50%;transform:translateX(-50%) translateY(-80px);background:var(--green);color:#000;font-weight:600;font-size:14px;padding:10px 20px;border-radius:10px;z-index:200;transition:transform .3s;pointer-events:none;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ── EMPTY STATE ── */
+.empty{padding:40px 20px;text-align:center;color:var(--text3)}
+.empty svg{width:48px;height:48px;margin-bottom:12px;opacity:.4}
+.empty p{font-size:15px}
+
+/* scrollbar */
+::-webkit-scrollbar{width:0}
+</style>
+
+<link rel="manifest" href="manifest.json">
+<script>
+if ('serviceWorker' in navigator) {
+ window.addEventListener('load', ()=>navigator.serviceWorker.register('./service-worker.js'));
+}
+</script>
+
+</head>
+<body>
+<div id="app">
+  <div id="screens">
+
+    <!-- HOME -->
+    <div class="screen active" id="home-screen">
+      <div class="page-header" style="display:flex;align-items:flex-start;justify-content:space-between">
+        <div>
+          <h1>Glutes</h1>
+          <p id="home-sub">Loading your program...</p>
+        </div>
+        <button id="edit-order-btn" onclick="toggleEditMode()"
+          style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;color:var(--text2);font-family:var(--font-display);font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:8px 14px;cursor:pointer;margin-top:6px;flex-shrink:0">
+          Edit
+        </button>
+      </div>
+      <div id="edit-hint" style="display:none;font-size:12px;color:var(--text3);padding:0 20px 10px;text-align:center">Hold &amp; drag to reorder days</div>
+      <div id="day-list" class="day-list"></div>
+    </div>
+
+    <!-- ACTIVE WORKOUT -->
+    <div class="screen" id="workout-screen">
+      <div class="workout-header">
+        <button class="workout-back" onclick="goHome()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+          All Days
+        </button>
+        <div class="workout-title" id="w-title"></div>
+        <div class="workout-sub" id="w-sub"></div>
+        <div class="workout-week">
+          <div class="week-badge">Week <span id="w-week">1</span> of 12</div>
+          <div class="prog-bar-wrap"><div class="prog-bar" id="w-prog"></div></div>
+        </div>
+      </div>
+      <div id="ex-list" class="ex-list"></div>
+    </div>
+
+    <!-- PROGRESS -->
+    <div class="screen" id="progress-screen">
+      <div class="page-header">
+        <h1>Progress</h1>
+        <p id="prog-header-sub">Glute Hypertrophy — 5-Day Split</p>
+      </div>
+      <div id="progress-content"></div>
+    </div>
+
+    <!-- CHECKLIST -->
+    <div class="screen" id="checklist-screen">
+      <div class="page-header">
+        <h1>Daily Tasks</h1>
+        <p id="checklist-sub">Loading...</p>
+      </div>
+      <div id="checklist-day-nav" style="display:flex;align-items:center;gap:10px;padding:0 16px 14px;flex-wrap:wrap"></div>
+      <div id="checklist-content" style="padding:0 16px;display:flex;flex-direction:column;gap:8px"></div>
+    </div>
+
+    <!-- NOTES -->
+    <div class="screen" id="notes-screen">
+      <div class="page-header">
+        <h1>Notes</h1>
+        <p>Your personal reminders &amp; mantras</p>
+      </div>
+      <div id="notes-content" style="padding:0 16px 24px"></div>
+    </div>
+
+    <!-- PHOTOS -->
+    <div class="screen" id="photos-screen">
+      <div class="page-header">
+        <h1>Progress Photos</h1>
+        <p id="photos-sub">Your 75-day transformation</p>
+      </div>
+      <div id="photos-content" style="padding:0 16px 24px"></div>
+    </div>
+
+    <!-- MACROS -->
+    <div class="screen" id="macros-screen">
+      <div class="page-header">
+        <h1>Nutrition</h1>
+        <p id="macros-sub">AI macro tracker</p>
+      </div>
+      <div id="macros-content" style="padding:0 16px 24px"></div>
+    </div>
+
+  </div><!-- /screens -->
+
+  <!-- REST TIMER -->
+  <div class="rest-timer" id="rest-timer">
+    <div>
+      <div class="timer-label">Rest</div>
+      <div class="timer-val" id="timer-val">2:00</div>
+    </div>
+    <button class="timer-stop" onclick="stopTimer()">Done</button>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <button class="nav-btn active" id="nav-home" onclick="showScreen('home')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+      Program
+    </button>
+    <button class="nav-btn" id="nav-checklist" onclick="showScreen('checklist')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+      Today
+    </button>
+    <button class="nav-btn" id="nav-macros" onclick="showScreen('macros')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+      Nutrition
+    </button>
+    <button class="nav-btn" id="nav-photos" onclick="showScreen('photos')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+      Photos
+    </button>
+    <button class="nav-btn" id="nav-progress" onclick="showScreen('progress')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+      Progress
+    </button>
+    <button class="nav-btn" id="nav-notes" onclick="showScreen('notes')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      Notes
+    </button>
+  </nav>
+</div>
+
+<script>
+const PROGRAM = {
+  "Day 1 \u2014 Glute Power": {
+    "subtitle": "Glutes \u00b7 Hamstrings \u00b7 Core \u00b7 Heavy Compound",
+    "day_key": "glute1",
+    "exercises": [
+      {"name": "Barbell Hip Thrust", "label": "Weight (lb)", "sets": 4, "min_rep": 6, "max_rep": 8, "start_wt": 65, "inc": 10},
+      {"name": "Romanian Deadlift", "label": "Weight (lb)", "sets": 3, "min_rep": 8, "max_rep": 10, "start_wt": 65, "inc": 5},
+      {"name": "Bulgarian Split Squat", "label": "Each DB (lb)", "sets": 3, "min_rep": 10, "max_rep": 12, "start_wt": 15, "inc": 2.5},
+      {"name": "Cable Kickback", "label": "Per Side (lb)", "sets": 3, "min_rep": 12, "max_rep": 15, "start_wt": 15, "inc": 2.5},
+      {"name": "Abduction Machine", "label": "Weight (lb)", "sets": 3, "min_rep": 15, "max_rep": 20, "start_wt": 50, "inc": 5},
+      {"name": "Plank", "label": "Seconds (hold)", "sets": 3, "min_rep": 30, "max_rep": 45, "start_wt": 0, "inc": 0}
+    ]
+  },
+  "Day 2 \u2014 Upper Body A": {
+    "subtitle": "Chest \u00b7 Back \u00b7 Shoulders \u00b7 Arms",
+    "day_key": "upper1",
+    "exercises": [
+      {"name": "DB Bench Press", "label": "Each DB (lb)", "sets": 3, "min_rep": 8, "max_rep": 12, "start_wt": 15, "inc": 2.5},
+      {"name": "Seated Cable Row", "label": "Weight (lb)", "sets": 3, "min_rep": 10, "max_rep": 12, "start_wt": 40, "inc": 5},
+      {"name": "DB Lateral Raise", "label": "Each DB (lb)", "sets": 3, "min_rep": 12, "max_rep": 15, "start_wt": 8, "inc": 2.5},
+      {"name": "Cable Fly", "label": "Per Side (lb)", "sets": 3, "min_rep": 12, "max_rep": 15, "start_wt": 15, "inc": 2.5},
+      {"name": "Lat Pulldown", "label": "Weight (lb)", "sets": 3, "min_rep": 10, "max_rep": 12, "start_wt": 50, "inc": 5},
+      {"name": "Tricep Pushdown", "label": "Weight (lb)", "sets": 2, "min_rep": 12, "max_rep": 12, "start_wt": 25, "inc": 2.5},
+      {"name": "Bicep Curl", "label": "Each DB (lb)", "sets": 2, "min_rep": 12, "max_rep": 12, "start_wt": 12, "inc": 2.5}
+    ]
+  },
+  "Day 3 \u2014 Glute + Hamstring": {
+    "subtitle": "Glutes \u00b7 Hamstrings \u00b7 Stretch-Biased \u00b7 Core",
+    "day_key": "glute2",
+    "exercises": [
+      {"name": "Sumo Deadlift", "label": "Weight (lb)", "sets": 4, "min_rep": 5, "max_rep": 7, "start_wt": 65, "inc": 10},
+      {"name": "Weighted Back Extension (45\u00b0)", "label": "Weight held (lb)", "sets": 3, "min_rep": 10, "max_rep": 15, "start_wt": 10, "inc": 5},
+      {"name": "DB Walking Lunge", "label": "Each DB (lb)", "sets": 3, "min_rep": 12, "max_rep": 14, "start_wt": 12, "inc": 2.5},
+      {"name": "Seated Leg Curl", "label": "Weight (lb)", "sets": 3, "min_rep": 10, "max_rep": 12, "start_wt": 45, "inc": 5},
+      {"name": "Banded Hip Thrust", "label": "Barbell Weight (lb)", "sets": 3, "min_rep": 15, "max_rep": 20, "start_wt": 45, "inc": 5},
+      {"name": "Pallof Press", "label": "Per Side (lb)", "sets": 2, "min_rep": 12, "max_rep": 12, "start_wt": 15, "inc": 2.5}
+    ]
+  },
+  "Day 4 \u2014 Posterior Chain": {
+    "subtitle": "Glutes \u00b7 Hamstrings \u00b7 Full Posterior \u00b7 Core",
+    "day_key": "posterior",
+    "exercises": [
+      {"name": "Conventional Deadlift", "label": "Weight (lb)", "sets": 4, "min_rep": 4, "max_rep": 6, "start_wt": 75, "inc": 10},
+      {"name": "Single-Leg Hip Thrust", "label": "Per Side \u2014 Weight (lb)", "sets": 3, "min_rep": 10, "max_rep": 12, "start_wt": 0, "inc": 5},
+      {"name": "Cable Pull-Through", "label": "Weight (lb)", "sets": 3, "min_rep": 12, "max_rep": 15, "start_wt": 30, "inc": 5},
+      {"name": "Abduction Machine (seated)", "label": "Weight (lb)", "sets": 3, "min_rep": 20, "max_rep": 25, "start_wt": 50, "inc": 5},
+      {"name": "Banded Lateral Walk", "label": "Steps each way (bodyweight)", "sets": 2, "min_rep": 20, "max_rep": 20, "start_wt": 0, "inc": 0},
+      {"name": "Hanging Knee Raise", "label": "Bodyweight", "sets": 3, "min_rep": 10, "max_rep": 12, "start_wt": 0, "inc": 0}
+    ]
+  },
+  "Day 5 \u2014 Upper Body B": {
+    "subtitle": "Shoulders \u00b7 Back \u00b7 Chest \u00b7 Arms",
+    "day_key": "upper2",
+    "exercises": [
+      {"name": "DB Overhead Press", "label": "Each DB (lb)", "sets": 3, "min_rep": 8, "max_rep": 10, "start_wt": 12, "inc": 2.5},
+      {"name": "Pull-Up / Assisted Pull-Up", "label": "Assist Weight (lb, 0=bodyweight)", "sets": 3, "min_rep": 6, "max_rep": 10, "start_wt": 30, "inc": 5},
+      {"name": "Incline DB Press", "label": "Each DB (lb)", "sets": 3, "min_rep": 10, "max_rep": 12, "start_wt": 12, "inc": 2.5},
+      {"name": "Cable Face Pull", "label": "Weight (lb)", "sets": 3, "min_rep": 15, "max_rep": 20, "start_wt": 25, "inc": 2.5},
+      {"name": "DB Row", "label": "Each DB (lb)", "sets": 3, "min_rep": 10, "max_rep": 12, "start_wt": 20, "inc": 2.5},
+      {"name": "Light Hip Thrust (optional)", "label": "Weight (lb) \u2014 skip if fatigued", "sets": 2, "min_rep": 15, "max_rep": 20, "start_wt": 45, "inc": 5}
+    ]
+  }
+};
+const DAY_NAMES = Object.keys(PROGRAM);
+const TOTAL_WEEKS = 12;
+
+// ── STATE (persisted in localStorage) ──
+function loadState() {
+  try { return JSON.parse(localStorage.getItem('glute_v1') || 'null') || freshState(); }
+  catch(e) { return freshState(); }
+}
+function freshState() {
+  // workouts[week][dayKey] = { done: bool, sets: [[{reps, weight, done}]] }
+  const workouts = {};
+  for (let w = 1; w <= TOTAL_WEEKS; w++) {
+    workouts[w] = {};
+    for (const dk of Object.values(PROGRAM).map(d => d.day_key)) {
+      workouts[w][dk] = { done: false, sets: null };
+    }
+  }
+  return { currentWeek: 1, workouts, checklist: {}, checklistStart: null, notes: null, photos: {}, macros: {}, weightGoals: {}, customTasks: [] };
+}
+function saveState() { localStorage.setItem('glute_v1', JSON.stringify(STATE)); }
+let STATE = loadState();
+
+// ── COMPUTED WEIGHT ──
+function computeWeight(ex, week) {
+  // Simulate progression: each time reps hit max, weight increases
+  // We step through weeks 1..week-1 tracking the progression
+  let w = ex.start_wt, reps = ex.min_rep;
+  for (let i = 1; i < week; i++) {
+    if (reps >= ex.max_rep) { w += ex.inc; reps = ex.min_rep; }
+    else { reps++; }
+  }
+  return { weight: w, reps };
+}
+
+let currentDay = null, currentWeek = 1;
+let timerInterval = null, timerSecs = 0;
+
+// ── NAV ──
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id + '-screen').classList.add('active');
+  document.getElementById('nav-' + id).classList.add('active');
+  if (id === 'home') renderHome();
+  if (id === 'progress') renderProgress();
+  if (id === 'checklist') { if (!STATE.checklistStart) STATE.checklistStart = getTodayKey(); renderChecklist(); }
+  if (id === 'notes') renderNotes();
+  if (id === 'photos') renderPhotos();
+  if (id === 'macros') renderMacros();
+}
+
+// ── HOME ──
+let editModeActive = false;
+let dragSrcIdx = null;
+
+function toggleEditMode() {
+  editModeActive = !editModeActive;
+  const btn = document.getElementById('edit-order-btn');
+  const hint = document.getElementById('edit-hint');
+  if (editModeActive) {
+    btn.textContent = 'Done';
+    btn.style.background = 'var(--accent)';
+    btn.style.color = '#000';
+    btn.style.borderColor = 'var(--accent)';
+    hint.style.display = 'block';
+  } else {
+    btn.textContent = 'Edit';
+    btn.style.background = 'var(--bg3)';
+    btn.style.color = 'var(--text2)';
+    btn.style.borderColor = 'var(--border)';
+    hint.style.display = 'none';
+  }
+  renderHome();
+}
+
+function renderHome() {
+  const totalDone = Object.values(STATE.workouts).reduce((a, wk) =>
+    a + Object.values(wk).filter(d => d.done).length, 0);
+  const totalWorkouts = TOTAL_WEEKS * DAY_NAMES.length;
+  document.getElementById('home-sub').textContent =
+    `${totalDone} of ${totalWorkouts} workouts complete — Week ${STATE.currentWeek} of ${TOTAL_WEEKS}`;
+
+  const list = document.getElementById('day-list');
+  list.innerHTML = '';
+
+  // Show current week's days prominently
+  const weekLabel = document.createElement('div');
+  weekLabel.className = 'week-label';
+  weekLabel.textContent = `Week ${STATE.currentWeek}`;
+  list.appendChild(weekLabel);
+
+  DAY_NAMES.forEach((name, i) => {
+    const day = PROGRAM[name];
+    const wkData = STATE.workouts[STATE.currentWeek]?.[day.day_key];
+    const done = wkData?.done || false;
+    const card = document.createElement('div');
+    card.className = 'day-card' + (done ? ' done' : '');
+    card.dataset.idx = i;
+
+    if (editModeActive) {
+      card.setAttribute('draggable', 'true');
+      card.style.cursor = 'grab';
+      card.style.userSelect = 'none';
+      card.innerHTML = `
+        <div style="color:var(--text3);padding-right:4px;flex-shrink:0">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
+        </div>
+        <div class="day-num">${i+1}</div>
+        <div class="day-info">
+          <div class="day-title">${name.replace(/^Day \d+ \u2014 /, '')}</div>
+          <div class="day-sub">${day.subtitle}</div>
+        </div>`;
+
+      card.addEventListener('dragstart', e => {
+        dragSrcIdx = i;
+        e.dataTransfer.effectAllowed = 'move';
+        card.style.opacity = '0.5';
+      });
+      card.addEventListener('dragend', () => { card.style.opacity = ''; });
+      card.addEventListener('dragover', e => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; });
+      card.addEventListener('drop', e => {
+        e.preventDefault();
+        if (dragSrcIdx === null || dragSrcIdx === i) return;
+        // Reorder DAY_NAMES
+        const moved = DAY_NAMES.splice(dragSrcIdx, 1)[0];
+        DAY_NAMES.splice(i, 0, moved);
+        dragSrcIdx = null;
+        renderHome();
+      });
+    } else {
+      card.innerHTML = `
+        <div class="day-num">${i+1}</div>
+        <div class="day-info">
+          <div class="day-title">${name.replace(/^Day \d+ \u2014 /, '')}</div>
+          <div class="day-sub">${day.subtitle}</div>
+        </div>
+        <div class="day-arrow">
+          ${done
+            ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20,6 9,17 4,12"/></svg>'
+            : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>'}
+        </div>`;
+      card.onclick = () => openWorkout(name, STATE.currentWeek);
+    }
+    list.appendChild(card);
+  });
+
+  // All weeks — show current week open, others collapsible
+  if (!editModeActive) {
+    for (let w = 1; w <= TOTAL_WEEKS; w++) {
+      if (w === STATE.currentWeek) continue; // already rendered above
+      const wDone = DAY_NAMES.filter(n => STATE.workouts[w]?.[PROGRAM[n].day_key]?.done).length;
+      const isPast = w < STATE.currentWeek;
+      const isFuture = w > STATE.currentWeek;
+
+      const wLabel = document.createElement('div');
+      wLabel.className = 'week-label';
+      wLabel.style.cssText = 'cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding-right:4px';
+      wLabel.dataset.week = w;
+      wLabel.dataset.expanded = 'false';
+      wLabel.innerHTML = `
+        <span style="color:${isPast ? 'var(--text2)' : 'var(--text3)'}">Week ${w}${isPast ? '' : ' — Upcoming'}</span>
+        <span style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:11px;color:${wDone===DAY_NAMES.length?'var(--green)':'var(--text3)'};">${wDone}/${DAY_NAMES.length}</span>
+          <svg id="wk-chevron-${w}" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color:var(--text3);transition:transform .2s"><path d="M9 18l6-6-6-6"/></svg>
+        </span>`;
+      const wDaysContainer = document.createElement('div');
+      wDaysContainer.id = `wk-days-${w}`;
+      wDaysContainer.style.display = 'none';
+      wDaysContainer.style.display = 'none';
+
+      wLabel.onclick = () => {
+        const expanded = wLabel.dataset.expanded === 'true';
+        wLabel.dataset.expanded = !expanded;
+        wDaysContainer.style.display = expanded ? 'none' : 'flex';
+        wDaysContainer.style.flexDirection = 'column';
+        wDaysContainer.style.gap = '10px';
+        wDaysContainer.style.marginBottom = expanded ? '0' : '4px';
+        document.getElementById(`wk-chevron-${w}`).style.transform = expanded ? '' : 'rotate(90deg)';
+        if (!expanded && wDaysContainer.children.length === 0) {
+          // Populate days
+          DAY_NAMES.forEach((name, i) => {
+            const day = PROGRAM[name];
+            const done = STATE.workouts[w]?.[day.day_key]?.done || false;
+            const card = document.createElement('div');
+            card.className = 'day-card' + (done ? ' done' : '');
+            if (isFuture) card.style.opacity = '0.55';
+            card.innerHTML = `
+              <div class="day-num">${i+1}</div>
+              <div class="day-info">
+                <div class="day-title">${name.replace(/^Day \d+ \u2014 /, '')}</div>
+                <div class="day-sub">${day.subtitle}</div>
+              </div>
+              <div class="day-arrow">
+                ${done
+                  ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20,6 9,17 4,12"/></svg>'
+                  : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>'}
+              </div>`;
+            card.onclick = () => openWorkout(name, w);
+            wDaysContainer.appendChild(card);
+          });
+        }
+      };
+
+      list.appendChild(wLabel);
+      list.appendChild(wDaysContainer);
+    }
+  }
+
+}
+
+function openWeekDays(week) {
+  const list = document.getElementById('day-list');
+  const header = document.getElementById('home-sub');
+  header.textContent = `Viewing Week ${week}`;
+  list.innerHTML = '';
+  const wl = document.createElement('div');
+  wl.className = 'week-label';
+  wl.innerHTML = `<button onclick="renderHome()" style="background:none;border:none;color:var(--accent);font-family:var(--font-display);font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;padding:0">&#8592; Back to current</button> &nbsp; Week ${week}`;
+  list.appendChild(wl);
+  DAY_NAMES.forEach((name, i) => {
+    const day = PROGRAM[name];
+    const done = STATE.workouts[week]?.[day.day_key]?.done || false;
+    const card = document.createElement('div');
+    card.className = 'day-card' + (done ? ' done' : '');
+    card.innerHTML = `
+      <div class="day-num">${i+1}</div>
+      <div class="day-info">
+        <div class="day-title">${name.replace(/^Day \d+ \u2014 /, '')}</div>
+        <div class="day-sub">${day.subtitle}</div>
+      </div>
+      <div class="day-arrow">
+        ${done
+          ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20,6 9,17 4,12"/></svg>'
+          : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>'}
+      </div>`;
+    card.onclick = () => openWorkout(name, week);
+    list.appendChild(card);
+  });
+}
+
+// ── WORKOUT ──
+function openWorkout(dayName, week) {
+  currentDay = dayName;
+  currentWeek = week;
+  const day = PROGRAM[dayName];
+  document.getElementById('w-title').textContent = dayName.replace(/Day \d+ — /, '');
+  document.getElementById('w-sub').textContent = day.subtitle;
+  document.getElementById('w-week').textContent = week;
+  document.getElementById('w-prog').style.width = ((week - 1) / (TOTAL_WEEKS - 1) * 100) + '%';
+
+  // Init sets data if not exists
+  if (!STATE.workouts[week][day.day_key].sets) {
+    STATE.workouts[week][day.day_key].sets = day.exercises.map(ex => {
+      const { weight } = computeWeight(ex, week);
+      return Array.from({length: ex.sets}, () => ({
+        reps: ex.min_rep,
+        weight: ex.start_wt === 0 ? 0 : weight,
+        done: false
+      }));
+    });
+    saveState();
+  }
+
+  renderExercises();
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('workout-screen').classList.add('active');
+  document.getElementById('workout-screen').scrollTop = 0;
+}
+
+function goHome() {
+  stopTimer();
+  showScreen('home');
+}
+
+function renderExercises() {
+  const day = PROGRAM[currentDay];
+  const wkData = STATE.workouts[currentWeek][day.day_key];
+  const list = document.getElementById('ex-list');
+  list.innerHTML = '';
+
+  day.exercises.forEach((ex, ei) => {
+    const setsData = wkData.sets[ei];
+    const allDone = setsData.every(s => s.done);
+    const { reps: sugReps } = computeWeight(ex, currentWeek);
+
+    const card = document.createElement('div');
+    card.className = 'ex-card' + (allDone ? ' complete' : '');
+    card.id = 'ex-card-' + ei;
+
+    const repsRange = ex.min_rep === ex.max_rep ? ex.min_rep : `${ex.min_rep}–${ex.max_rep}`;
+    const targetReps = sugReps;
+
+    card.innerHTML = `
+      <div class="ex-header" onclick="toggleEx(${ei})">
+        <div class="ex-check">
+          ${allDone ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3"><polyline points="20,6 9,17 4,12"/></svg>' : ''}
+        </div>
+        <div class="ex-info">
+          <div class="ex-name">${ex.name}</div>
+          <div class="ex-meta">${ex.sets} sets &nbsp;·&nbsp; ${repsRange} reps &nbsp;·&nbsp; Target: ${targetReps} reps</div>
+        </div>
+      </div>
+      <div class="ex-body" id="ex-body-${ei}" style="${ei === 0 ? '' : 'display:none'}">
+        <div class="sets-grid">
+          <div class="gh">Set</div>
+          <div class="gh">Reps</div>
+          <div class="gh">Weight</div>
+          ${setsData.map((s, si) => `
+            <div class="set-num">S${si+1}</div>
+            <div class="set-cell">
+              <input class="set-input ${s.done ? 'done-set' : ''}" type="number" inputmode="numeric"
+                value="${s.reps}" min="1" max="30"
+                onchange="updateSet(${ei},${si},'reps',this.value)"
+                onfocus="this.select()"
+                id="input-reps-${ei}-${si}">
+            </div>
+            <div class="set-cell" style="gap:6px">
+              <input class="set-input ${s.done ? 'done-set' : ''}" type="number" inputmode="decimal"
+                value="${s.weight}" min="0" step="${ex.inc||2.5}"
+                onchange="updateSet(${ei},${si},'weight',this.value)"
+                onfocus="this.select()"
+                id="input-wt-${ei}-${si}"
+                style="max-width:70px">
+              <button class="set-done-btn ${s.done ? 'done' : ''}" onclick="toggleSetDone(${ei},${si})">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20,6 9,17 4,12"/></svg>
+              </button>
+            </div>
+          `).join('')}
+        </div>
+        <div class="wt-label">${ex.label}</div>
+        <button class="complete-btn ${allDone ? 'undo' : ''}" onclick="toggleExerciseDone(${ei})">
+          ${allDone ? 'Undo Exercise' : 'Mark Complete'}
+        </button>
+      </div>`;
+    list.appendChild(card);
+  });
+
+  // Check if all exercises done — show finish workout button
+  const allExDone = day.exercises.every((ex, ei) => wkData.sets[ei].every(s => s.done));
+  if (allExDone && !wkData.done) {
+    const finishBtn = document.createElement('div');
+    finishBtn.style.cssText = 'padding:0 16px 20px';
+    finishBtn.innerHTML = `<button style="width:100%;padding:16px;background:var(--green);color:#000;border:none;border-radius:12px;font-family:var(--font-display);font-size:22px;font-weight:800;letter-spacing:1px;text-transform:uppercase;cursor:pointer" onclick="finishWorkout()">Finish Workout</button>`;
+    list.appendChild(finishBtn);
+  }
+}
+
+function toggleEx(ei) {
+  const body = document.getElementById('ex-body-' + ei);
+  body.style.display = body.style.display === 'none' ? '' : 'none';
+}
+
+function updateSet(ei, si, field, val) {
+  const day = PROGRAM[currentDay];
+  const parsedVal = parseFloat(val) || 0;
+  STATE.workouts[currentWeek][day.day_key].sets[ei][si][field] = parsedVal;
+
+  // Propagate weight changes forward to future weeks that haven't been started yet
+  if (field === 'weight') {
+    for (let w = currentWeek + 1; w <= TOTAL_WEEKS; w++) {
+      const future = STATE.workouts[w]?.[day.day_key];
+      // Only update if the future week's sets haven't been touched (sets is null or all weights match computed)
+      if (future && future.sets === null) {
+        // Will be computed from start_wt when opened — update the exercise's start_wt override
+        if (!STATE.weightOverrides) STATE.weightOverrides = {};
+        const oKey = day.day_key + '_' + ei;
+        // Store override base for this exercise so computeWeight uses it
+        if (!STATE.weightOverrides[oKey]) STATE.weightOverrides[oKey] = {};
+        STATE.weightOverrides[oKey][currentWeek] = parsedVal;
+      } else if (future && future.sets) {
+        // Update all sets in the future week for this exercise to match the progression
+        // Re-derive: find the last manually-set weight for this exercise from previous weeks
+        const ex = day.exercises[ei];
+        // Compute how many weeks ahead this is
+        const weeksDiff = w - currentWeek;
+        let projectedWt = parsedVal;
+        let projectedReps = STATE.workouts[currentWeek][day.day_key].sets[ei][si].reps || ex.min_rep;
+        for (let d = 0; d < weeksDiff; d++) {
+          if (projectedReps >= ex.max_rep) { projectedWt += ex.inc; projectedReps = ex.min_rep; }
+          else { projectedReps++; }
+        }
+        future.sets[ei].forEach(s => { if (!s.done) { s.weight = projectedWt; } });
+      }
+    }
+  }
+  saveState();
+}
+
+function toggleSetDone(ei, si) {
+  const day = PROGRAM[currentDay];
+  const s = STATE.workouts[currentWeek][day.day_key].sets[ei][si];
+  s.done = !s.done;
+  saveState();
+  if (s.done) startRestTimer(120); // 2-min rest
+  renderExercises();
+  // Re-open the card
+  const body = document.getElementById('ex-body-' + ei);
+  if (body) body.style.display = '';
+}
+
+function toggleExerciseDone(ei) {
+  const day = PROGRAM[currentDay];
+  const sets = STATE.workouts[currentWeek][day.day_key].sets[ei];
+  const allDone = sets.every(s => s.done);
+  sets.forEach(s => s.done = !allDone);
+  saveState();
+  if (!allDone) startRestTimer(180); // 3-min rest after full exercise
+  renderExercises();
+  const body = document.getElementById('ex-body-' + ei);
+  if (body) {
+    body.style.display = 'none';
+    // open next
+    const nextBody = document.getElementById('ex-body-' + (ei + 1));
+    if (nextBody) nextBody.style.display = '';
+  }
+}
+
+function finishWorkout() {
+  const day = PROGRAM[currentDay];
+  STATE.workouts[currentWeek][day.day_key].done = true;
+  // Advance week if all days in this week are done
+  const weekDays = Object.values(PROGRAM).map(d => d.day_key);
+  const allThisWeekDone = weekDays.every(dk => STATE.workouts[currentWeek][dk].done);
+  if (allThisWeekDone && STATE.currentWeek < TOTAL_WEEKS) {
+    STATE.currentWeek++;
+    showToast('Week ' + (STATE.currentWeek - 1) + ' complete! Starting Week ' + STATE.currentWeek);
+  } else {
+    showToast('Workout complete!');
+  }
+  saveState();
+  stopTimer();
+  goHome();
+}
+
+// ── REST TIMER ──
+function startRestTimer(secs) {
+  stopTimer();
+  timerSecs = secs;
+  updateTimerDisplay();
+  document.getElementById('rest-timer').classList.add('show');
+  timerInterval = setInterval(() => {
+    timerSecs--;
+    if (timerSecs <= 0) { stopTimer(); return; }
+    updateTimerDisplay();
+  }, 1000);
+}
+function updateTimerDisplay() {
+  const m = Math.floor(timerSecs / 60);
+  const s = timerSecs % 60;
+  document.getElementById('timer-val').textContent = m + ':' + String(s).padStart(2, '0');
+}
+function stopTimer() {
+  clearInterval(timerInterval);
+  document.getElementById('rest-timer').classList.remove('show');
+}
+
+// ── PROGRESS ──
+// Tracked lifts for the Progress page
+const TRACKED_LIFTS = [
+  { dayName: 'Day 3 \u2014 Legs',              exIdx: 0, label: 'Back Squat',      key: 'squat' },
+  { dayName: 'Day 2 \u2014 Pull',              exIdx: 1, label: 'Barbell Row',      key: 'row' },
+  { dayName: 'Day 3 \u2014 Push',              exIdx: 0, label: 'Bench Press',      key: 'bench' },
+  { dayName: 'Day 3 \u2014 Push',              exIdx: 2, label: 'Overhead Press',   key: 'ohp' },
+  { dayName: 'Day 4 \u2014 Posterior Chain',   exIdx: 0, label: 'Romanian DL',      key: 'rdl' },
+  { dayName: 'Day 2 \u2014 Pull',              exIdx: 0, label: 'Pull-Up (added)',   key: 'pullup' },
+];
+
+function getWeightGoal(key) {
+  return STATE.weightGoals?.[key] || '';
+}
+
+function setWeightGoal(key, val) {
+  if (!STATE.weightGoals) STATE.weightGoals = {};
+  STATE.weightGoals[key] = parseFloat(val) || 0;
+  saveState();
+}
+
+function renderProgress() {
+  const el = document.getElementById('progress-content');
+  const totalDone = Object.values(STATE.workouts).reduce((a, wk) =>
+    a + Object.values(wk).filter(d => d.done).length, 0);
+  const totalWorkouts = TOTAL_WEEKS * DAY_NAMES.length;
+  const pct = Math.round(totalDone / totalWorkouts * 100);
+
+  const prs = TRACKED_LIFTS.map(t => {
+    let firstWt = null;
+    let maxWt = 0;
+    for (let w = 1; w <= TOTAL_WEEKS; w++) {
+      const dk = PROGRAM[t.dayName]?.day_key;
+      if (!dk) continue;
+      const setsData = STATE.workouts[w]?.[dk]?.sets?.[t.exIdx];
+      if (setsData) {
+        setsData.forEach(s => {
+          if (s.weight > 0) {
+            if (firstWt === null) firstWt = s.weight;
+            if (s.weight > maxWt) maxWt = s.weight;
+          }
+        });
+      }
+    }
+    // Fall back to program start weight if nothing logged yet
+    if (firstWt === null) firstWt = PROGRAM[t.dayName]?.exercises[t.exIdx]?.start_wt || 0;
+    if (maxWt === 0) maxWt = firstWt;
+    const gained = maxWt - firstWt;
+    const goal = getWeightGoal(t.key);
+    const goalNum = parseFloat(goal) || 0;
+    const pctOfGoal = goalNum > 0 ? Math.min(Math.round(maxWt / goalNum * 100), 100) : null;
+    return { ...t, firstWt, weight: maxWt, gained, goal, goalNum, pctOfGoal };
+  });
+
+  const circumference = 2 * Math.PI * 54;
+  const dashOffset = circumference * (1 - pct / 100);
+
+  el.innerHTML = `
+    <div class="prog-section">
+      <div class="section-title">Overview</div>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-val">${totalDone}</div><div class="stat-label">Workouts Done</div></div>
+        <div class="stat-card"><div class="stat-val">${pct}%</div><div class="stat-label">Program Complete</div></div>
+        <div class="stat-card"><div class="stat-val">${STATE.currentWeek}</div><div class="stat-label">Current Week</div></div>
+        <div class="stat-card"><div class="stat-val">${TOTAL_WEEKS - STATE.currentWeek + 1}</div><div class="stat-label">Weeks Remaining</div></div>
+      </div>
+    </div>
+    <div class="prog-section">
+      <div class="progress-ring-wrap">
+        <svg width="130" height="130" viewBox="0 0 130 130">
+          <circle cx="65" cy="65" r="54" fill="none" stroke="#1e1e1e" stroke-width="10"/>
+          <circle cx="65" cy="65" r="54" fill="none" stroke="#e8ff47" stroke-width="10"
+            stroke-dasharray="${circumference.toFixed(1)}"
+            stroke-dashoffset="${dashOffset.toFixed(1)}"
+            stroke-linecap="round"
+            transform="rotate(-90 65 65)"/>
+          <text x="65" y="60" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="28" font-weight="800" fill="#e8ff47">${pct}%</text>
+          <text x="65" y="78" text-anchor="middle" font-family="Barlow,sans-serif" font-size="11" fill="#666">complete</text>
+        </svg>
+      </div>
+    </div>
+    <div class="prog-section">
+      <div class="section-title">Strength Progress vs Goals</div>
+      <div style="font-size:11px;color:var(--text3);margin-bottom:12px;line-height:1.5">Set a target weight for each lift. Your best logged weight is shown alongside your goal.</div>
+      <div class="pr-table">
+        ${prs.map(pr => `
+          <div style="border-bottom:1px solid var(--border);padding:14px 16px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px">
+              <span style="font-size:14px;font-weight:500;color:var(--text);flex:1">${pr.label}</span>
+              ${pr.gained > 0 ? `<span style="font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--green);background:rgba(68,255,136,.1);border-radius:6px;padding:3px 8px">+${pr.gained} lb</span>` : ''}
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+              <div style="flex:1;text-align:center;background:var(--bg3);border-radius:8px;padding:8px 4px">
+                <div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px">Start</div>
+                <div style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--text2)">${pr.firstWt}<span style="font-size:11px;margin-left:2px">lb</span></div>
+              </div>
+              <div style="color:var(--text3);font-size:16px">→</div>
+              <div style="flex:1;text-align:center;background:var(--bg3);border-radius:8px;padding:8px 4px;border:1px solid ${pr.gained > 0 ? 'rgba(232,255,71,.2)' : 'transparent'}">
+                <div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px">Best</div>
+                <div style="font-family:var(--font-display);font-size:22px;font-weight:700;color:${pr.gained > 0 ? 'var(--accent)' : 'var(--text2)'}">${pr.weight}<span style="font-size:11px;margin-left:2px">lb</span></div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="font-size:11px;color:var(--text3);white-space:nowrap">Goal (lb):</span>
+              <input type="number" inputmode="decimal" value="${pr.goal}"
+                placeholder="—"
+                style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:var(--font-body);font-size:15px;font-weight:500;text-align:center;width:80px;padding:6px 4px;-webkit-appearance:none;outline:none;transition:border-color .15s"
+                onfocus="this.style.borderColor='var(--accent)'"
+                onblur="this.style.borderColor='var(--border)'"
+                onchange="setWeightGoal('${pr.key}',this.value);renderProgress()">
+              ${pr.pctOfGoal !== null ? `
+              <div style="flex:1;height:6px;background:var(--bg3);border-radius:3px;overflow:hidden">
+                <div style="height:100%;width:${pr.pctOfGoal}%;background:${pr.pctOfGoal >= 100 ? 'var(--green)' : 'var(--accent)'};border-radius:3px;transition:width .4s"></div>
+              </div>
+              <span style="font-size:11px;color:${pr.pctOfGoal >= 100 ? 'var(--green)' : 'var(--text2)'};white-space:nowrap;font-weight:600">${pr.pctOfGoal}%</span>
+              ` : `<span style="font-size:11px;color:var(--text3);flex:1">Set a goal to track progress</span>`}
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>
+    <div class="prog-section">
+      <div class="section-title">Weekly Breakdown</div>
+      <div class="pr-table">
+        ${Array.from({length: TOTAL_WEEKS}, (_, i) => i + 1).map(w => {
+          const done = DAY_NAMES.filter(n => STATE.workouts[w]?.[PROGRAM[n].day_key]?.done).length;
+          const isCurrent = w === STATE.currentWeek;
+          return `<div class="pr-row" style="${isCurrent ? 'background:rgba(232,255,71,.05)' : ''}">
+            <span class="pr-name" style="${isCurrent ? 'color:var(--accent)' : ''}">Week ${w}${isCurrent ? ' (current)' : ''}</span>
+            <span class="pr-val" style="font-size:15px">${done}<span class="pr-unit">/ ${DAY_NAMES.length}</span></span>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ── RESET ──
+function confirmReset() {
+  if (confirm('Reset all workout data? This cannot be undone.')) {
+    STATE = freshState();
+    saveState();
+    showToast('Data reset.');
+    showScreen('home');
+  }
+}
+
+
+// ── CHECKLIST ──
+const CHECKLIST_TASKS = [
+  { key: 'water',    label: 'Drink 1 Gallon of Water',  icon: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z' },
+  { key: 'workout1', label: 'Indoor Workout',            icon: 'M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zM6 1v3M10 1v3M14 1v3' },
+  { key: 'workout2', label: 'Outdoor Workout (45 min)',  icon: 'M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z' },
+  { key: 'read',     label: 'Read 10 Pages',             icon: 'M4 19.5A2.5 2.5 0 016.5 17H20' },
+  { key: 'nodiet',   label: 'No Alcohol',                icon: 'M18 8h1a4 4 0 010 8h-1' },
+  { key: 'diet',     label: '100g+ Protein',             icon: 'M12 2a10 10 0 100 20 10 10 0 000-20z' },
+  { key: 'photo',    label: 'Progress Photo',            icon: 'M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z' },
+];
+
+function getTodayKey() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+
+function getChecklist(dateKey) {
+  return STATE.checklist?.[dateKey] || {};
+}
+
+function setChecklistItem(dateKey, taskKey, val) {
+  if (!STATE.checklist) STATE.checklist = {};
+  if (!STATE.checklist[dateKey]) STATE.checklist[dateKey] = {};
+  STATE.checklist[dateKey][taskKey] = val;
+  saveState();
+}
+
+function renderChecklist() {
+  const today = getTodayKey();
+  // Determine which day number this is (count from first checklist entry or program start)
+  const allDays = Object.keys(STATE.checklist || {}).sort();
+  if (!STATE.checklistStart) STATE.checklistStart = today;
+  const startDate = STATE.checklistStart;
+  const start = new Date(startDate);
+  const current = new Date(today);
+  const dayNum = Math.floor((current - start) / 86400000) + 1;
+  const clampedDay = Math.min(Math.max(dayNum, 1), 75);
+
+  document.getElementById('checklist-sub').textContent =
+    `Day ${clampedDay} of 75 — ${formatDate(today)}`;
+
+  // Build Mon–Sun of the current week
+  const days = [];
+  const todayDate = new Date(today + 'T00:00:00');
+  const dow = todayDate.getDay(); // 0=Sun,1=Mon,...
+  const mondayOffset = (dow === 0) ? -6 : 1 - dow; // days back to Monday
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(todayDate);
+    d.setDate(d.getDate() + mondayOffset + i);
+    days.push(d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'));
+  }
+  // Day navigation buttons
+  const nav = document.getElementById('checklist-day-nav');
+  nav.innerHTML = days.map(dk => {
+    const isToday = dk === today;
+    const isFuture = dk > today;
+    const done = getChecklist(dk);
+    const completedCount = [...CHECKLIST_TASKS, ...getCustomTasks()].filter(t => done[t.key]).length;
+    const totalCount = CHECKLIST_TASKS.length + getCustomTasks().length;
+    const d = new Date(dk + 'T00:00:00');
+    const dayLabel = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()];
+    const label = isToday ? 'Today' : dayLabel;
+    return `<button onclick="renderChecklistDay('${dk}')"
+      id="cl-nav-${dk}"
+      style="flex:1;min-width:0;padding:6px 2px;background:${isToday ? 'var(--accent)' : 'var(--bg2)'};color:${isToday ? '#000' : isFuture ? 'var(--text3)' : 'var(--text2)'};border:1px solid ${isToday ? 'var(--accent)' : 'var(--border)'};border-radius:8px;font-family:var(--font-display);font-size:12px;font-weight:700;cursor:pointer;text-align:center;letter-spacing:.2px">
+      <div>${label}</div>
+      <div style="font-size:9px;font-weight:400;opacity:.7">${isFuture ? '—' : completedCount + '/' + totalCount}</div>
+    </button>`;
+  }).join('');
+
+  renderChecklistDay(today);
+}
+
+function getCustomTasks() {
+  return STATE.customTasks || [];
+}
+
+function addCustomTask() {
+  const inp = document.getElementById('custom-task-input');
+  const label = (inp.value || '').trim();
+  if (!label) return;
+  if (!STATE.customTasks) STATE.customTasks = [];
+  STATE.customTasks.push({ key: 'custom_' + Date.now(), label });
+  inp.value = '';
+  saveState();
+  renderChecklist();
+}
+
+function deleteCustomTask(key) {
+  STATE.customTasks = (STATE.customTasks || []).filter(t => t.key !== key);
+  // Remove from all checklist days
+  Object.values(STATE.checklist || {}).forEach(day => { delete day[key]; });
+  saveState();
+  renderChecklist();
+}
+
+function renderChecklistDay(dateKey) {
+  const done = getChecklist(dateKey);
+  const allTasks = [...CHECKLIST_TASKS, ...getCustomTasks()];
+  const allComplete = allTasks.every(t => done[t.key]);
+  const isToday = dateKey === getTodayKey();
+  const content = document.getElementById('checklist-content');
+
+  content.innerHTML = allTasks.map(task => {
+    const isCustom = task.key.startsWith('custom_');
+    return `
+    <div style="background:var(--bg2);border:1px solid ${done[task.key] ? 'rgba(68,255,136,.35)' : 'var(--border)'};border-radius:14px;padding:16px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:border-color .15s;-webkit-user-select:none"
+      onclick="toggleTask('${dateKey}','${task.key}')">
+      <div style="width:28px;height:28px;border-radius:50%;border:2px solid ${done[task.key] ? 'var(--green)' : 'var(--border)'};background:${done[task.key] ? 'var(--green)' : 'transparent'};display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s">
+        ${done[task.key] ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3"><polyline points="20,6 9,17 4,12"/></svg>' : ''}
+      </div>
+      <span style="font-family:var(--font-display);font-size:18px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:${done[task.key] ? 'var(--text2)' : 'var(--text)'};${done[task.key] ? 'text-decoration:line-through' : ''};flex:1">${task.label}</span>
+      ${isCustom ? `<button onclick="event.stopPropagation();deleteCustomTask('${task.key}')" style="background:none;border:none;color:var(--text3);font-size:20px;cursor:pointer;padding:0 2px;line-height:1;flex-shrink:0">×</button>` : ''}
+    </div>`;
+  }).join('');
+
+  // Add custom task input (only show for today)
+  if (isToday) {
+    content.innerHTML += `
+      <div style="display:flex;gap:8px;margin-top:4px">
+        <input id="custom-task-input" type="text" placeholder="Add custom task..."
+          style="flex:1;background:var(--bg2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:var(--font-body);font-size:14px;padding:12px 14px;outline:none;-webkit-appearance:none"
+          onfocus="this.style.borderColor='var(--accent)'"
+          onblur="this.style.borderColor='var(--border)'"
+          onkeydown="if(event.key==='Enter')addCustomTask()">
+        <button onclick="addCustomTask()" style="background:var(--accent);color:#000;border:none;border-radius:10px;font-family:var(--font-display);font-size:14px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:12px 16px;cursor:pointer;white-space:nowrap">+ Add</button>
+      </div>`;
+  }
+
+  if (allComplete && allTasks.length > 0) {
+    content.innerHTML += `<div style="text-align:center;padding:24px 0 8px">
+      <div style="font-family:var(--font-display);font-size:28px;font-weight:800;color:var(--green);letter-spacing:1px">DAY COMPLETE</div>
+      <div style="font-size:13px;color:var(--text2);margin-top:4px">All ${allTasks.length} tasks done</div>
+    </div>`;
+  }
+}
+
+function toggleTask(dateKey, taskKey) {
+  const done = getChecklist(dateKey);
+  setChecklistItem(dateKey, taskKey, !done[taskKey]);
+  renderChecklistDay(dateKey);
+  // Update nav pill counts
+  renderChecklist();
+}
+
+function formatDate(dk) {
+  const d = new Date(dk + 'T00:00:00');
+  return d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+}
+
+// ── NOTES ──
+const DEFAULT_NOTES = [
+  { id: 'n1', text: 'Consistency is key', pinned: true },
+  { id: 'n2', text: 'This is for you. You can change it however you want.', pinned: false },
+  { id: 'n3', text: "For instance, I only drank 3/4 of a gallon per day. MAKE YOUR GOALS ACHIEVABLE", pinned: false },
+  { id: 'n4', text: 'Take creatine', pinned: false },
+  { id: 'n5', text: 'Doing it with a friend will make it much easier', pinned: false },
+];
+
+function getNotes() {
+  if (!STATE.notes) STATE.notes = JSON.parse(JSON.stringify(DEFAULT_NOTES));
+  return STATE.notes;
+}
+
+function renderNotes() {
+  const notes = getNotes();
+  const el = document.getElementById('notes-content');
+  el.innerHTML = `
+    <div style="margin-bottom:14px">
+      <textarea id="new-note-input" placeholder="Add a note or reminder..."
+        style="width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:12px;color:var(--text);font-family:var(--font-body);font-size:15px;padding:14px;resize:none;height:80px;outline:none;-webkit-appearance:none"
+        onfocus="this.style.borderColor='var(--accent)'"
+        onblur="this.style.borderColor='var(--border)'"></textarea>
+      <button onclick="addNote()"
+        style="width:100%;margin-top:8px;padding:12px;background:var(--accent);color:#000;border:none;border-radius:10px;font-family:var(--font-display);font-size:16px;font-weight:800;letter-spacing:1px;text-transform:uppercase;cursor:pointer">
+        Add Note
+      </button>
+    </div>
+    <div style="font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:10px">
+      ${notes.length} note${notes.length !== 1 ? 's' : ''}
+    </div>
+    ${notes.map((n, i) => `
+      <div style="background:${n.pinned ? 'rgba(232,255,71,.07)' : 'var(--bg2)'};border:1px solid ${n.pinned ? 'rgba(232,255,71,.25)' : 'var(--border)'};border-radius:12px;padding:14px 16px;margin-bottom:8px">
+        <div style="font-size:15px;color:var(--text);line-height:1.5;white-space:pre-wrap">${escHtml(n.text)}</div>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button onclick="togglePin(${i})"
+            style="background:none;border:1px solid var(--border);border-radius:8px;color:${n.pinned ? 'var(--accent)' : 'var(--text3)'};font-size:11px;padding:4px 10px;cursor:pointer;font-family:var(--font-body)">
+            ${n.pinned ? 'Pinned' : 'Pin'}
+          </button>
+          <button onclick="deleteNote(${i})"
+            style="background:none;border:1px solid var(--border);border-radius:8px;color:var(--text3);font-size:11px;padding:4px 10px;cursor:pointer;font-family:var(--font-body)">
+            Delete
+          </button>
+        </div>
+      </div>`).join('')}`;
+}
+
+function addNote() {
+  const inp = document.getElementById('new-note-input');
+  const text = inp.value.trim();
+  if (!text) return;
+  const notes = getNotes();
+  notes.unshift({ id: 'n' + Date.now(), text, pinned: false });
+  STATE.notes = notes;
+  saveState();
+  inp.value = '';
+  renderNotes();
+}
+
+function togglePin(i) {
+  const notes = getNotes();
+  notes[i].pinned = !notes[i].pinned;
+  // Sort: pinned first
+  notes.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+  STATE.notes = notes;
+  saveState();
+  renderNotes();
+}
+
+function deleteNote(i) {
+  const notes = getNotes();
+  notes.splice(i, 1);
+  STATE.notes = notes;
+  saveState();
+  renderNotes();
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+
+// ── PROGRESS PHOTOS ──
+function renderPhotos() {
+  const today = getTodayKey();
+  const photos = STATE.photos || {};
+  const dateKeys = Object.keys(photos).sort().reverse();
+
+  const el = document.getElementById('photos-content');
+
+  // Count day number
+  const start = STATE.checklistStart || today;
+  const startDate = new Date(start);
+  const todayDate = new Date(today);
+  const dayNum = Math.min(Math.floor((todayDate - startDate) / 86400000) + 1, 75);
+
+  el.innerHTML = `
+    <div style="margin-bottom:20px">
+      <div style="font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:10px">Day ${dayNum} — Take Today's Photo</div>
+      <label style="display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--bg2);border:2px dashed var(--border);border-radius:14px;padding:32px 16px;cursor:pointer;gap:10px" for="photo-upload">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+        <span style="font-family:var(--font-display);font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text2)">Tap to add photo</span>
+        <span style="font-size:12px;color:var(--text3)">Camera or photo library</span>
+      </label>
+      <input type="file" id="photo-upload" accept="image/*" capture="environment" style="display:none" onchange="handlePhotoUpload(event)">
+    </div>
+    <div style="font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:10px">${dateKeys.length} photo${dateKeys.length!==1?'s':''} saved</div>
+    <div id="photo-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      ${dateKeys.map(dk => {
+        const p = photos[dk];
+        const d = new Date(dk + 'T00:00:00');
+        const label = d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+        const st = STATE.checklistStart || dk;
+        const dn = Math.min(Math.floor((new Date(dk)-new Date(st))/86400000)+1,75);
+        return `<div style="position:relative;border-radius:12px;overflow:hidden;background:var(--bg2);border:1px solid var(--border)">
+          <img src="${p.dataUrl}" style="width:100%;aspect-ratio:3/4;object-fit:cover;display:block" loading="lazy">
+          <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.8));padding:8px 10px">
+            <div style="font-family:var(--font-display);font-size:14px;font-weight:700;color:#fff">Day ${dn}</div>
+            <div style="font-size:10px;color:rgba(255,255,255,.6)">${label}</div>
+          </div>
+          <button onclick="deletePhoto('${dk}')" style="position:absolute;top:6px;right:6px;background:rgba(0,0,0,.6);border:none;border-radius:50%;width:26px;height:26px;color:#fff;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center">×</button>
+        </div>`;
+      }).join('')}
+    </div>
+    ${dateKeys.length === 0 ? '<div style="text-align:center;padding:20px;color:var(--text3);font-size:14px">No photos yet — take your first one!</div>' : ''}`;
+}
+
+function handlePhotoUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    const today = getTodayKey();
+    if (!STATE.photos) STATE.photos = {};
+    STATE.photos[today] = { dataUrl: ev.target.result, date: today };
+    saveState();
+    renderPhotos();
+    showToast('Photo saved!');
+  };
+  reader.readAsDataURL(file);
+  e.target.value = '';
+}
+
+function deletePhoto(dk) {
+  if (!confirm('Delete this photo?')) return;
+  delete STATE.photos[dk];
+  saveState();
+  renderPhotos();
+}
+
+// ── MACRO TRACKER (Claude AI powered) ──
+const MACRO_GOALS = { calories: 2800, protein: 200, carbs: 300, fat: 80 };
+
+function getMacrosForDay(dk) {
+  return STATE.macros?.[dk] || { log: [], totals: { calories:0, protein:0, carbs:0, fat:0 } };
+}
+
+function renderMacros() {
+  const today = getTodayKey();
+  const data = getMacrosForDay(today);
+  const t = data.totals;
+  const g = MACRO_GOALS;
+  const el = document.getElementById('macros-content');
+
+  // Days nav — last 5 days
+  const days = [];
+  for (let i=4; i>=0; i--) {
+    const d = new Date(today); d.setDate(d.getDate()-i);
+    days.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'));
+  }
+
+  const macroBar = (label, val, goal, color) => {
+    const pct = Math.min(val/goal*100,100);
+    const over = val > goal;
+    return `<div style="margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+        <span style="font-size:12px;color:var(--text2);font-weight:500">${label}</span>
+        <span style="font-family:var(--font-display);font-size:14px;font-weight:700;color:${over?'var(--red)':'var(--text)'}">${Math.round(val)}<span style="color:var(--text3);font-size:11px;font-weight:400"> / ${goal}</span></span>
+      </div>
+      <div style="height:6px;background:var(--bg3);border-radius:3px;overflow:hidden">
+        <div style="height:100%;width:${pct}%;background:${over?'var(--red)':color};border-radius:3px;transition:width .4s"></div>
+      </div>
+    </div>`;
+  };
+
+  el.innerHTML = `
+    <div style="display:flex;gap:8px;margin-bottom:16px;overflow-x:auto;padding-bottom:2px">
+      ${days.map(dk => {
+        const dd = getMacrosForDay(dk);
+        const d = new Date(dk+'T00:00:00');
+        const lbl = dk===today?'Today':['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()];
+        const pct = Math.min(Math.round(dd.totals.calories/g.calories*100),100);
+        return `<button onclick="renderMacrosDay('${dk}')" id="mn-${dk}"
+          style="flex-shrink:0;padding:8px 12px;background:${dk===today?'var(--accent)':'var(--bg2)'};color:${dk===today?'#000':'var(--text2)'};border:1px solid ${dk===today?'var(--accent)':'var(--border)'};border-radius:10px;font-family:var(--font-display);font-size:13px;font-weight:700;cursor:pointer;text-align:center">
+          <div>${lbl}</div><div style="font-size:10px;font-weight:400;opacity:.7">${pct}%</div>
+        </button>`;
+      }).join('')}
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:16px">
+      <div style="font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:14px">Today's Totals</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
+        <div style="background:var(--bg3);border-radius:10px;padding:12px;text-align:center">
+          <div style="font-family:var(--font-display);font-size:28px;font-weight:800;color:var(--accent)">${Math.round(t.calories)}</div>
+          <div style="font-size:10px;color:var(--text3);margin-top:2px">cal / ${g.calories}</div>
+        </div>
+        <div style="background:var(--bg3);border-radius:10px;padding:12px;text-align:center">
+          <div style="font-family:var(--font-display);font-size:28px;font-weight:800;color:${t.protein>=g.protein?'var(--green)':'var(--text)'}">${Math.round(t.protein)}g</div>
+          <div style="font-size:10px;color:var(--text3);margin-top:2px">protein / ${g.protein}g</div>
+        </div>
+      </div>
+      ${macroBar('Calories', t.calories, g.calories, '#e8ff47')}
+      ${macroBar('Protein', t.protein, g.protein, '#44ff88')}
+      ${macroBar('Carbs', t.carbs, g.carbs, '#47c8ff')}
+      ${macroBar('Fat', t.fat, g.fat, '#ff9944')}
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:16px">
+      <div style="font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:12px">Log Food</div>
+      <input id="food-desc" type="text" placeholder="Food description (e.g. Chicken breast)"
+        style="width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:var(--font-body);font-size:14px;padding:11px 12px;outline:none;-webkit-appearance:none;margin-bottom:10px"
+        onfocus="this.style.borderColor='var(--accent)'"
+        onblur="this.style.borderColor='var(--border)'"
+        onkeydown="if(event.key==='Enter')logFood()">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+        ${[['food-cal','Calories','cal'],['food-protein','Protein','g'],['food-carbs','Carbs','g'],['food-fat','Fat','g']].map(([id,label,unit]) => `
+        <div>
+          <div style="font-size:10px;color:var(--text3);letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px">${label} <span style="opacity:.6">(${unit})</span></div>
+          <input id="${id}" type="number" inputmode="decimal" min="0" placeholder="0"
+            style="width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:var(--font-body);font-size:15px;font-weight:500;text-align:center;padding:9px 4px;outline:none;-webkit-appearance:none"
+            onfocus="this.style.borderColor='var(--accent)';this.select()"
+            onblur="this.style.borderColor='var(--border)'"
+            onkeydown="if(event.key==='Enter')logFood()">
+        </div>`).join('')}
+      </div>
+      <button onclick="logFood()"
+        style="width:100%;padding:13px;background:var(--accent);color:#000;border:none;border-radius:10px;font-family:var(--font-display);font-size:18px;font-weight:800;letter-spacing:1px;text-transform:uppercase;cursor:pointer">
+        Log Entry
+      </button>
+    </div>
+
+    <div id="food-log-list">
+      ${renderFoodLog(today)}
+    </div>`;
+}
+
+function renderMacrosDay(dk) {
+  // Re-render with selected day data
+  const data = getMacrosForDay(dk);
+  const t = data.totals;
+  const g = MACRO_GOALS;
+  // update active day button styling
+  document.querySelectorAll('[id^="mn-"]').forEach(b => {
+    const bdk = b.id.replace('mn-','');
+    b.style.background = bdk===dk?'var(--accent)':'var(--bg2)';
+    b.style.color = bdk===dk?'#000':'var(--text2)';
+    b.style.borderColor = bdk===dk?'var(--accent)':'var(--border)';
+  });
+  document.getElementById('food-log-list').innerHTML = renderFoodLog(dk);
+}
+
+function renderFoodLog(dk) {
+  const data = getMacrosForDay(dk);
+  if (!data.log.length) return '<div style="text-align:center;padding:16px;color:var(--text3);font-size:14px">No food logged yet</div>';
+  return `<div style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden">
+    <div style="font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text3);padding:12px 16px 8px">Food Log</div>
+    ${data.log.map((entry, i) => `
+      <div style="border-top:1px solid var(--border);padding:12px 16px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+          <div style="font-size:13px;color:var(--text);flex:1;line-height:1.4">${escHtml(entry.description)}</div>
+          <button onclick="deleteFoodEntry('${dk}',${i})" style="background:none;border:none;color:var(--text3);font-size:18px;cursor:pointer;padding:0;flex-shrink:0;line-height:1">×</button>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:6px">
+          <span style="font-family:var(--font-display);font-size:13px;color:var(--accent)">${Math.round(entry.calories)} cal</span>
+          <span style="font-size:12px;color:var(--text2)">P: ${Math.round(entry.protein)}g</span>
+          <span style="font-size:12px;color:var(--text2)">C: ${Math.round(entry.carbs)}g</span>
+          <span style="font-size:12px;color:var(--text2)">F: ${Math.round(entry.fat)}g</span>
+        </div>
+      </div>`).join('')}
+  </div>`;
+}
+
+function logFood() {
+  const desc = document.getElementById('food-desc').value.trim();
+  const calories = parseFloat(document.getElementById('food-cal').value) || 0;
+  const protein  = parseFloat(document.getElementById('food-protein').value) || 0;
+  const carbs    = parseFloat(document.getElementById('food-carbs').value) || 0;
+  const fat      = parseFloat(document.getElementById('food-fat').value) || 0;
+
+  if (!desc && calories === 0 && protein === 0 && carbs === 0 && fat === 0) return;
+
+  const entry = { description: desc || 'Food entry', calories, protein, carbs, fat };
+  const today = getTodayKey();
+  if (!STATE.macros) STATE.macros = {};
+  if (!STATE.macros[today]) STATE.macros[today] = { log: [], totals: {calories:0,protein:0,carbs:0,fat:0} };
+  STATE.macros[today].log.push(entry);
+  const t = STATE.macros[today].totals;
+  t.calories += calories;
+  t.protein  += protein;
+  t.carbs    += carbs;
+  t.fat      += fat;
+  saveState();
+
+  // Clear inputs
+  ['food-desc','food-cal','food-protein','food-carbs','food-fat'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+
+  renderMacros();
+  showToast(`Logged: ${Math.round(calories)} cal, ${Math.round(protein)}g protein`);
+}
+
+function deleteFoodEntry(dk, idx) {
+  const data = STATE.macros[dk];
+  const entry = data.log[idx];
+  data.totals.calories -= entry.calories || 0;
+  data.totals.protein  -= entry.protein  || 0;
+  data.totals.carbs    -= entry.carbs    || 0;
+  data.totals.fat      -= entry.fat      || 0;
+  data.log.splice(idx, 1);
+  saveState();
+  renderMacros();
+}
+
+// ── INIT ──
+renderHome();
+</script>
+</body>
+</html>
